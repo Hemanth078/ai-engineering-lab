@@ -1,0 +1,28 @@
+# Alternative Production Incident Response Guide
+
+## Database Connection Pool Exhaustion
+Symptoms: Database connection acquisition failures and increased API response latency.
+
+Mitigations:
+- Reduce unnecessary database connection usage.
+- Review connection pool maximum size and timeout settings.
+- Investigate connection leaks.
+- Apply exponential backoff to retry operations.
+
+## Inference Worker Memory Leak
+Symptoms: Increasing memory consumption and repeated worker restarts.
+
+Mitigations:
+- Profile memory allocations.
+- Release unused objects and resources.
+- Restart unhealthy workers.
+- Configure memory limits and monitoring alerts.
+
+## API Gateway CPU Throttling
+Symptoms: High CPU utilization, increased request latency, and growing request queues.
+
+Mitigations:
+- Optimize expensive request processing.
+- Introduce rate limiting.
+- Scale gateway instances horizontally.
+- Monitor CPU and request queue metrics.

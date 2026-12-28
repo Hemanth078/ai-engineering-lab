@@ -1,0 +1,52 @@
+# RAG Architecture and Evaluation — Technical Notes
+
+## 1. Vector Database Selection
+
+Vector databases store embeddings and support similarity-based retrieval.
+
+- HNSW indexing can provide fast approximate nearest-neighbor search, but uses additional memory.
+- IVF-based indexing can reduce search work by partitioning vectors into clusters, but recall depends on index configuration and search parameters.
+- Exact nearest-neighbor search provides accurate results but can become expensive as the dataset grows.
+- Metadata filtering helps restrict retrieval to relevant documents, tenants, or categories.
+
+## 2. Embedding Models
+
+- Embedding models convert text into numerical vectors.
+- Larger embedding models may capture more semantic information but can increase inference cost and latency.
+- Domain-specific evaluation is necessary before selecting an embedding model.
+- Changing an embedding model may require re-embedding the existing document collection.
+- Chunk size and overlap influence retrieval quality.
+
+## 3. Retrieval Strategies
+
+- BM25 retrieves documents using lexical keyword matching.
+- Dense retrieval finds semantically similar passages.
+- Hybrid retrieval combines lexical and semantic signals.
+- Reranking can improve the ordering of retrieved passages but introduces additional computation and latency.
+- Increasing the number of retrieved passages may improve recall but can introduce irrelevant context.
+
+## 4. Hallucination Prevention
+
+- Generated claims should be grounded in retrieved evidence.
+- Citations should identify the source passages supporting each claim.
+- Verification should reject claims that lack sufficient evidence.
+- Systems should abstain when the knowledge base does not contain an answer.
+- Citation validity and claim support should be evaluated separately.
+
+## 5. Evaluation and Monitoring
+
+- Recall@K measures whether relevant documents appear in the top K retrieved results.
+- Precision@K measures how many retrieved results are relevant.
+- Mean Reciprocal Rank evaluates the position of the first relevant result.
+- Faithfulness evaluates whether generated answers are supported by retrieved context.
+- Answer relevance measures whether the response addresses the user's question.
+- Retrieval latency and generation latency should be measured separately.
+
+## 6. Operational Risks and Trade-offs
+
+- Large document collections increase indexing and storage requirements.
+- Poor chunk boundaries can separate important context.
+- Stale embeddings can reduce retrieval quality after documents change.
+- Aggressive metadata filtering can exclude relevant evidence.
+- Reranking increases processing cost.
+- High retrieval recall does not automatically guarantee faithful generated answers.
