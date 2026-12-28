@@ -1,114 +1,211 @@
+
 # AI Engineering Lab
 
-A unified portfolio monorepo containing three production-oriented, independently demonstrable AI engineering platforms powered by a shared FastAPI backend, persistent SQLAlchemy database, and React + TypeScript enterprise dashboard:
+An AI-powered engineering platform featuring three practical AI systems built with Python, FastAPI, React, and TypeScript.
 
-1. **TrustLens AI** — Evidence-Grounded RAG and LLM Evaluation Platform
-2. **CortexAI** — Multi-Agent Research and Decision Intelligence Platform
-3. **AI Production Sentinel** — ML-Powered Incident Detection and Root Cause Analysis Platform
+The project demonstrates how modern AI engineering concepts can be applied to real-world problems, including document intelligence, multi-agent research, and production log monitoring.
+
+## Projects
+
+### 1. TrustLens AI — Evidence-Grounded Document Intelligence
+
+A Retrieval-Augmented Generation (RAG) application that allows users to ask questions about uploaded documents and receive answers supported by relevant evidence.
+
+**Key features**
+- Document-based question answering.
+- Retrieval-Augmented Generation (RAG).
+- Evidence-backed answers with citations.
+- Hybrid document retrieval.
+- Abstention when sufficient evidence is unavailable.
+
+### 2. CortexAI — Multi-Agent Research System
+
+A multi-agent AI workflow designed to research topics, analyze findings, verify information, and generate structured reports.
+
+**Agents**
+- Planner Agent
+- Research Agent
+- Analysis Agent
+- Verification Agent
+- Report Agent
+
+**Key features**
+- Coordinated multi-agent workflow.
+- Research and evidence synthesis.
+- Verification of findings.
+- Structured reports and recommendations.
+
+### 3. AI Production Sentinel — Log Anomaly Detection
+
+An AI-powered monitoring module designed to identify unusual patterns in application logs and help detect potential production incidents.
+
+**Key features**
+- Log anomaly detection.
+- Isolation Forest and statistical detection.
+- Incident grouping.
+- Monitoring-oriented analysis.
 
 ---
 
-## Repository Layout
+## Technology Stack
+
+**Backend:** Python, FastAPI, SQLAlchemy, SQLite
+
+**Frontend:** React, TypeScript, Vite, Tailwind CSS
+
+**AI/ML:** Google Gemini, RAG, embeddings, hybrid retrieval, reranking, multi-agent workflows, scikit-learn, Isolation Forest
+
+**Testing and Deployment:** Pytest, Docker, Nginx
+
+
+---
+
+## System Architecture
+
+The platform is organized into three independent AI modules that share a common full-stack foundation.
+
+```text
+                  AI ENGINEERING LAB
+                         |
+          +--------------+--------------+
+          |              |              |
+      TrustLens AI     CortexAI     Production Sentinel
+          |              |              |
+       RAG Pipeline   Multi-Agent    Log Processing
+          |           Workflow           |
+       Retrieval          |          Anomaly Detection
+          |           Research            |
+       Evidence       Verification     Incident Grouping
+       Validation          |              |
+          |             Reports        Monitoring
+          |
+       Citations
+          |
+       Answers
+```
+
+## Project Structure
 
 ```text
 ai-engineering-lab/
-├── backend/
-│   ├── app/
-│   │   ├── main.py
-│   │   ├── core/               # Config, structured logging, bcrypt/JWT security, RBAC
-│   │   ├── api/                # Shared /api/health, /api/auth, /api/dashboard/summary
-│   │   ├── database/           # SQLAlchemy engine & session management
-│   │   ├── models/             # User & ActivityLog ORM models
-│   │   ├── schemas/            # Shared Pydantic schemas
-│   │   ├── services/           # LLM provider abstraction & activity recording
-│   │   ├── ml/                 # Dense embedding engine & cosine similarity
-│   │   ├── evaluation/         # Recall@K, MRR, nDCG, precision/recall, faithfulness
-│   │   └── modules/
-│   │       ├── trustlens/      # PDF/DOCX/TXT/MD ingestion, chunking, hybrid RAG, eval
-│   │       ├── cortex/         # 5-agent orchestrator, state traces, Markdown reports
-│   │       └── sentinel/       # Log ingestion, Isolation Forest, Z-Score, RCA, eval
-│   ├── tests/                  # Automated pytest suite
-│   └── requirements.txt
-├── frontend/                   # React + TypeScript + Vite + Tailwind + Recharts
-├── datasets/                   # Synthetic labeled telemetry logs for Sentinel
-├── sample_documents/           # Sample MD/TXT corpus for TrustLens & CortexAI demos
-├── scripts/                    # Dataset generation and seeding utilities
-├── infrastructure/             # Backend/Frontend Dockerfiles & Nginx proxy config
-├── docker-compose.yml
-├── ARCHITECTURE.md
-├── DEVELOPMENT_STATUS.md
-└── .env.example
+|
++-- backend/
+|   +-- app/
+|   |   +-- core/
+|   |   +-- modules/
+|   |   +-- api/
+|   |   +-- main.py
+|   +-- tests/
+|   +-- requirements.txt
+|   +-- .env.example
+|
++-- frontend/
+|   +-- src/
+|   +-- public/
+|   +-- package.json
+|
++-- docs/
+|
++-- .gitignore
++-- README.md
 ```
 
----
+*Note: This is a simplified overview of the repository structure.*
 
-## Quick Start (Local Development)
+## Getting Started
 
-### 1. Environment Setup
-Copy `.env.example` to `.env` if you want to customize secrets, PostgreSQL DSN, or OpenAI-compatible API keys. By default, the backend runs cleanly with SQLite (`ai_lab.db`) and `LLM_PROVIDER=deterministic_demo` (zero external API keys required, and never fabricates external LLM calls).
+### Prerequisites
 
-### 2. Start the Backend (FastAPI)
+- Python 3.10 or later
+- Node.js and npm
+- Git
+
+### 1. Clone the Repository
+
 ```bash
+git clone https://github.com/Hemanth078/ai-engineering-lab.git
+cd ai-engineering-lab
+```
+
+### 2. Set Up the Backend
+
+```powershell
 cd backend
+
+python -m venv venv
+
+.\venv\Scripts\Activate.ps1
+
 pip install -r requirements.txt
+
+Copy-Item ..\.env.example .env
+```
+
+Configure your environment variables in `backend/.env` if required.
+
+### 3. Start the Backend
+
+```bash
 uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
-API docs are available at `http://127.0.0.1:8000/docs`.
 
-### 3. Start the Frontend (React + Vite)
+Backend API: http://127.0.0.1:8000
+
+API Documentation: http://127.0.0.1:8000/docs
+
+### 4. Set Up the Frontend
+
+Open a second terminal:
+
 ```bash
 cd frontend
+
 npm install
+
 npm run dev
 ```
-Open `http://localhost:5173`, register an account, and explore all three platforms.
 
-### 4. Run Automated Tests
+Open the local URL displayed by Vite in your terminal.
+
+
+---
+
+## Running Tests
+
+Run the backend test suite:
+
 ```bash
 cd backend
-python -m pytest -v
+
+pytest
 ```
+
+## Engineering Highlights
+
+This project focuses on practical AI engineering principles:
+
+- **Grounded AI responses:** Using retrieved evidence to support generated answers.
+- **Reliable retrieval:** Combining retrieval strategies to improve document search.
+- **Multi-agent orchestration:** Separating research, analysis, verification, and reporting responsibilities.
+- **Anomaly detection:** Applying machine learning techniques to identify unusual log patterns.
+- **Backend engineering:** Building REST APIs using FastAPI.
+- **Testing:** Validating application functionality with Pytest.
+
+## Future Improvements
+
+- Add more document formats and retrieval strategies.
+- Improve agent evaluation and workflow observability.
+- Introduce real-time production monitoring.
+- Expand automated testing and deployment workflows.
+
+## Author
+
+**Hemanth Grandhisila**
+
+B.E. Information Technology | 2027
+
+GitHub: [Hemanth078](https://github.com/Hemanth078)
 
 ---
 
-## Demonstration Guide
-
-### Workflow 1: TrustLens AI (Evidence-Grounded RAG & Evaluation)
-1. Open **TrustLens AI → Documents**.
-2. Upload files from `sample_documents/` (`rag_architecture_notes.md`, `llm_evaluation_guide.md`, `incident_response_playbook.txt`).
-3. Switch to **Q&A & Citations**, select **Hybrid** retrieval with **Reranking** enabled, and ask:
-   - *"How does hybrid retrieval balance BM25 and semantic vectors?"*
-   - Inspect inline citations `[1]`, claim-level faithfulness checks, and BM25/Semantic/Rerank scores.
-4. Test abstention by asking an unrelated question (e.g., *"What is the launch code for Mars Orbital Station 9?"*).
-5. Open **Experiments** and run evaluations comparing `hybrid` vs `bm25` vs `semantic` and `recursive` vs `fixed` chunking.
-
-### Workflow 2: CortexAI (Multi-Agent Research)
-1. Open **CortexAI**.
-2. Enter a research objective such as: *"Compare hybrid retrieval vs BM25 trade-offs and explain latency vs precision."*
-3. Click **Launch Research**.
-4. Inspect the **Agent Execution Timeline** (`PlannerAgent` → `ResearchAgent` → `AnalysisAgent` → `VerificationAgent` → `ReportAgent`), **Evidence** audit, and **Final Report** viewer, then click **Export MD** to download the Markdown report.
-
-### Workflow 3: AI Production Sentinel (ML Anomaly Detection & RCA)
-1. Open **Prod Sentinel**.
-2. Upload `datasets/sentinel_production_logs.csv` (96 labeled production telemetry logs with 3 injected failure scenarios).
-3. Inspect the **Latency & Anomaly Score Timeline** and click **Retrain & Rescore** or **Benchmark Detectors**.
-4. Review grouped **Detected Incidents**, examine unconfirmed **Root Cause Hypotheses** vs **Potential Remediation Actions**, and submit operator feedback (`true_positive` / `false_positive` + confirmed root cause).
-
----
-
-## Docker & AWS Deployment Guide
-
-### Local Docker Compose
-```bash
-docker compose up --build
-```
-- Frontend: `http://localhost:3000`
-- Backend API: `http://localhost:8000`
-- PostgreSQL + pgvector: `localhost:5432`
-
-### AWS Production Architecture (Recommended)
-1. **Compute**: Deploy `infrastructure/Dockerfile.backend` to **Amazon ECS (Fargate)** behind an **Application Load Balancer (ALB)** with HTTPS (ACM).
-2. **Frontend**: Build `frontend/` static assets (`npm run build`) and host on **Amazon S3 + CloudFront** (or serve via the Nginx container on ECS).
-3. **Database**: Use **Amazon RDS for PostgreSQL 16** (with `pgvector` extension enabled) and store `DATABASE_URL` in **AWS Secrets Manager**.
-4. **Object Storage**: Configure `AWS_S3_BUCKET` for uploaded documents and persisted Sentinel `.joblib` model artifacts.
-5. **Observability**: Ship JSON structured logs from `app/core/logging.py` to **Amazon CloudWatch Logs** and optional experiment tracking to an **MLflow** server.
+If you find this project interesting, feel free to explore the repository and share feedback!
